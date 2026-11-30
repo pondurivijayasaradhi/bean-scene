@@ -1,3 +1,4 @@
+import { useFetcher } from 'react-router-dom';
 import { readDb, writeDb } from './_db.js';
 
 function setCorsHeaders(res) {
@@ -9,7 +10,6 @@ function setCorsHeaders(res) {
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
   );
 }
-
 export default async function handler(req, res) {
   setCorsHeaders(res);
 
