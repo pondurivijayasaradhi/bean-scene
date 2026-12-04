@@ -634,7 +634,7 @@ app.get('/api/orders', (req, res) => {
 // Update Order Status (Barista / Admin)
 app.patch('/api/orders/:id', (req, res) => {
   const { id } = req.params;
-  const { status } = req.body;
+const { status } = req.body;
   const order = orders.find((o) => String(o.id) === String(id));
 
   if (!order) {

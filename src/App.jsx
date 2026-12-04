@@ -4215,11 +4215,21 @@ function App() {
       </button>
 
       {showAiChat && (
-        <div className="ai-chat-window">
+        <div
+          className="ai-chat-window"
+          style={{
+            backgroundImage:
+              "linear-gradient(160deg, rgba(20, 14, 34, 0.84) 0%, rgba(12, 9, 20, 0.9) 100%), radial-gradient(circle at 86% 10%, rgba(245, 208, 169, 0.2), transparent 55%), url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
           <div className="ai-chat-header">
             <div>
-              <strong style={{ color: '#fff', fontSize: '0.92rem', display: 'block' }}>🤖 Bean Scene AI Barista</strong>
-              <span style={{ color: '#4ade80', fontSize: '0.74rem', fontWeight: 600 }}>
+              <strong style={{ color: '#fff', fontSize: '0.94rem', display: 'block', textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}>
+                🤖 Bean Scene AI Barista
+              </strong>
+              <span style={{ color: '#4ade80', fontSize: '0.74rem', fontWeight: 700 }}>
                 {isListeningVoice ? '🎙️ Listening to your voice...' : '● Online • Voice & Text Sommelier'}
               </span>
             </div>
@@ -4281,7 +4291,7 @@ function App() {
                         <div style={{ fontSize: '0.78rem' }}>
                           <strong style={{ color: '#fff', display: 'block' }}>{prod.name}</strong>
                           <span style={{ color: 'var(--warm)' }}>
-                            ${prod.price.toFixed(2)} • {prod.calories} kcal • {prod.caffeine}
+                            {formatPrice(prod.price)} • {prod.calories} kcal • {prod.caffeine}
                           </span>
                         </div>
                         <button
@@ -4397,11 +4407,37 @@ function App() {
       {/* TABLE RESERVATION MODAL */}
       {showReserveModal && (
         <div className="modal-backdrop" onClick={() => setShowReserveModal(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-card reserve-modal-card"
+            style={{
+              borderTop: '4px solid var(--warm)',
+              borderColor: 'rgba(192, 132, 252, 0.42)',
+              boxShadow:
+                '0 28px 65px rgba(0, 0, 0, 0.74), 0 0 42px rgba(192, 132, 252, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
+              backgroundImage:
+                "linear-gradient(155deg, rgba(20, 14, 34, 0.84) 0%, rgba(12, 9, 20, 0.91) 100%), radial-gradient(circle at 86% 10%, rgba(245, 208, 169, 0.2), transparent 58%), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
               <div>
-                <span className="modal-badge">VIP Café Lounge</span>
-                <h3 className="modal-title">🪑 Reserve Your Cozy Spot</h3>
+                <span
+                  className="modal-badge"
+                  style={{
+                    background: 'rgba(192, 132, 252, 0.18)',
+                    border: '1px solid rgba(192, 132, 252, 0.45)',
+                    color: '#e9d5ff',
+                    padding: '0.22rem 0.75rem',
+                    borderRadius: 999,
+                    display: 'inline-block',
+                    marginBottom: '0.4rem',
+                  }}
+                >
+                  ✨ VIP Café Lounge
+                </span>
+                <h3 className="modal-title reserve-highlight-title">🪑 Reserve Your Cozy Spot</h3>
               </div>
               <button type="button" className="modal-close" onClick={() => setShowReserveModal(false)}>✕</button>
             </div>
@@ -6284,11 +6320,37 @@ function App() {
         const nextTier = VIP_LOYALTY_TIERS.find((t) => t.minPts > beanPoints);
         return (
           <div className="modal-backdrop" onClick={() => setShowVipModal(false)}>
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="modal-card vip-modal-card"
+              style={{
+                borderTop: `4px solid ${currentTier.color}`,
+                borderColor: 'rgba(251, 191, 36, 0.38)',
+                boxShadow:
+                  '0 28px 65px rgba(0, 0, 0, 0.74), 0 0 42px rgba(251, 191, 36, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
+                backgroundImage:
+                  "linear-gradient(155deg, rgba(22, 14, 38, 0.86) 0%, rgba(13, 10, 22, 0.92) 100%), radial-gradient(circle at 86% 12%, rgba(251, 191, 36, 0.22), transparent 58%), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=85')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
               <div className="modal-header">
                 <div>
-                  <span className="modal-badge">Bean Scene Rewards Club</span>
-                  <h3 className="modal-title">👑 VIP Roastery Membership Pass</h3>
+                  <span
+                    className="modal-badge"
+                    style={{
+                      background: 'rgba(251, 191, 36, 0.16)',
+                      border: '1px solid rgba(251, 191, 36, 0.45)',
+                      color: '#fde68a',
+                      padding: '0.22rem 0.75rem',
+                      borderRadius: 999,
+                      display: 'inline-block',
+                      marginBottom: '0.4rem',
+                    }}
+                  >
+                    ✨ Bean Scene Rewards Club
+                  </span>
+                  <h3 className="modal-title vip-highlight-title">👑 VIP Roastery Membership Pass</h3>
                 </div>
                 <button type="button" className="modal-close" onClick={() => setShowVipModal(false)}>
                   ✕
@@ -6296,13 +6358,21 @@ function App() {
               </div>
 
               {/* 3D Digital VIP Membership Pass Card */}
-              <div className="vip-3d-pass-card">
+              <div
+                className="vip-3d-pass-card"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.34), transparent 50%), linear-gradient(135deg, rgba(30, 19, 51, 0.78) 0%, rgba(59, 25, 104, 0.72) 52%, rgba(124, 45, 18, 0.78) 100%), url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85')",
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                }}
+              >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <span style={{ fontSize: '0.73rem', letterSpacing: 1.5, textTransform: 'uppercase', opacity: 0.8 }}>
+                    <span style={{ fontSize: '0.73rem', letterSpacing: 1.5, textTransform: 'uppercase', opacity: 0.9, color: '#fde68a' }}>
                       BEAN SCENE ROASTERY CLUB
                     </span>
-                    <h4 style={{ fontSize: '1.35rem', fontWeight: 900, color: currentTier.color, margin: '0.15rem 0' }}>
+                    <h4 style={{ fontSize: '1.35rem', fontWeight: 900, color: currentTier.color, margin: '0.15rem 0', textShadow: '0 2px 12px rgba(0,0,0,0.65)' }}>
                       {currentTier.name}
                     </h4>
                   </div>
@@ -6311,20 +6381,20 @@ function App() {
                       `BEANSCENE-VIP-${userName || 'MEMBER'}-${beanPoints}PTS`
                     )}`}
                     alt="VIP Member QR"
-                    style={{ width: 64, height: 64, borderRadius: 10, background: '#fff', padding: 4 }}
+                    style={{ width: 64, height: 64, borderRadius: 10, background: '#fff', padding: 4, boxShadow: '0 8px 20px rgba(0,0,0,0.45)' }}
                   />
                 </div>
 
                 <div style={{ margin: '0.9rem 0' }}>
-                  <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>AVAILABLE REWARD BALANCE</span>
-                  <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#fff', lineHeight: 1.1 }}>
+                  <span style={{ fontSize: '0.75rem', opacity: 0.9, letterSpacing: '0.5px' }}>AVAILABLE REWARD BALANCE</span>
+                  <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#fff', lineHeight: 1.1, textShadow: '0 2px 14px rgba(0,0,0,0.65)' }}>
                     {beanPoints} <span style={{ fontSize: '0.95rem', color: 'var(--warm)' }}>Bean Points</span>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', opacity: 0.9 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', opacity: 0.95, fontWeight: 600 }}>
                   <span>MEMBER: {(isLoggedIn ? userName : 'VIJAYA SARADHI').toUpperCase()}</span>
-                  <span>
+                  <span style={{ color: '#fde68a' }}>
                     {nextTier
                       ? `${nextTier.minPts - beanPoints} pts to ${nextTier.name}`
                       : '★ MAX GOLD TIER UNLOCKED'}

@@ -2085,8 +2085,9 @@ footer a {
 }
 
 .zone-card-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
+  background: rgba(18, 14, 32, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
   border-radius: 14px;
   padding: 0.85rem;
   text-align: left;
@@ -2096,12 +2097,14 @@ footer a {
 }
 
 .zone-card-btn:hover {
-  border-color: rgba(192, 132, 252, 0.4);
+  border-color: rgba(192, 132, 252, 0.5);
+  background: rgba(28, 20, 48, 0.84);
 }
 
 .zone-card-btn.active {
-  background: rgba(192, 132, 252, 0.18);
+  background: linear-gradient(145deg, rgba(192, 132, 252, 0.26), rgba(32, 22, 54, 0.86));
   border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(192, 132, 252, 0.2);
 }
 
 .zone-card-btn strong {
@@ -2113,7 +2116,7 @@ footer a {
 
 .zone-card-btn span {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: #cbd5e1;
 }
 
 /* Floating Spin-to-Win Trigger */
@@ -2720,10 +2723,13 @@ select.modal-input option {
   z-index: 120;
   display: flex;
   flex-direction: column;
-  background: rgba(20, 17, 28, 0.97);
-  border: 1px solid rgba(192, 132, 252, 0.35);
+  background:
+    linear-gradient(160deg, rgba(20, 14, 34, 0.84) 0%, rgba(12, 9, 20, 0.9) 100%),
+    radial-gradient(circle at 86% 10%, rgba(245, 208, 169, 0.2), transparent 55%),
+    url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85') center/cover no-repeat;
+  border: 1px solid rgba(192, 132, 252, 0.45);
   border-radius: 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(192, 132, 252, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 38px rgba(192, 132, 252, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
   overflow: hidden;
   animation: fadeIn 0.22s ease-out;
@@ -2734,8 +2740,9 @@ select.modal-input option {
   align-items: center;
   justify-content: space-between;
   padding: 0.95rem 1.15rem;
-  background: linear-gradient(135deg, rgba(192, 132, 252, 0.18), rgba(245, 208, 169, 0.1));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(28, 18, 48, 0.82), rgba(40, 24, 36, 0.72));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
 }
 
 .ai-chat-messages {
@@ -2758,8 +2765,10 @@ select.modal-input option {
 
 .ai-msg-bubble.bot {
   align-self: flex-start;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(18, 14, 32, 0.78);
+  border: 1px solid rgba(245, 208, 169, 0.22);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   color: #f5f5f7;
 }
 
@@ -2768,6 +2777,7 @@ select.modal-input option {
   background: linear-gradient(135deg, #a855f7, #ec4899);
   color: #fff;
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
 }
 
 .ai-quick-chips {
@@ -2775,14 +2785,15 @@ select.modal-input option {
   gap: 0.4rem;
   flex-wrap: wrap;
   padding: 0.55rem 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 11, 24, 0.74);
+  backdrop-filter: blur(12px);
 }
 
 .ai-chip-btn {
-  background: rgba(192, 132, 252, 0.13);
-  border: 1px solid rgba(192, 132, 252, 0.3);
-  color: #e9d5ff;
+  background: rgba(192, 132, 252, 0.16);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  color: #f3e8ff;
   border-radius: 999px;
   padding: 0.25rem 0.65rem;
   font-size: 0.74rem;
@@ -2792,7 +2803,7 @@ select.modal-input option {
 }
 
 .ai-chip-btn:hover {
-  background: rgba(192, 132, 252, 0.28);
+  background: rgba(192, 132, 252, 0.32);
   color: #fff;
 }
 
@@ -2800,8 +2811,9 @@ select.modal-input option {
   display: flex;
   gap: 0.45rem;
   padding: 0.75rem 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(13, 12, 17, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 10, 20, 0.82);
+  backdrop-filter: blur(12px);
 }
 
 /* 10. Luxury Roastery & Aurora Background Design for Barista & Admin Hub */
@@ -3547,30 +3559,47 @@ select.modal-input option {
 }
 
 /* 3D VIP Loyalty Membership Pass */
+.vip-highlight-title {
+  background: linear-gradient(135deg, #ffffff 12%, #fde68a 52%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 16px rgba(251, 191, 36, 0.25);
+}
+
 .vip-3d-pass-card {
   background:
-    radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.32), transparent 48%),
-    linear-gradient(135deg, #1e1333 0%, #3b1968 52%, #7c2d12 100%);
-  border: 1px solid rgba(251, 191, 36, 0.45);
+    radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.34), transparent 50%),
+    linear-gradient(135deg, rgba(30, 19, 51, 0.78) 0%, rgba(59, 25, 104, 0.72) 52%, rgba(124, 45, 18, 0.78) 100%),
+    url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85') center/cover no-repeat;
+  border: 1px solid rgba(251, 191, 36, 0.52);
   border-radius: 20px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 1.15rem;
   color: #fff;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .vip-tier-row {
   padding: 0.75rem 0.95rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  opacity: 0.72;
+  background: rgba(18, 14, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  opacity: 0.88;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.vip-tier-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(251, 191, 36, 0.38);
 }
 
 .vip-tier-row.unlocked {
   opacity: 1;
-  background: rgba(74, 222, 128, 0.07);
-  border-color: rgba(74, 222, 128, 0.35);
+  background: linear-gradient(145deg, rgba(16, 48, 34, 0.76), rgba(16, 26, 30, 0.84));
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 /* Voice Microphone Button in AI Barista */
@@ -3733,9 +3762,21 @@ select.modal-input option {
 }
 
 /* Interactive Café Visual Floor Plan */
+.reserve-highlight-title {
+  background: linear-gradient(135deg, #ffffff 15%, var(--warm) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 16px rgba(192, 132, 252, 0.3);
+}
+
 .floor-plan-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(192, 132, 252, 0.28);
+  background:
+    linear-gradient(150deg, rgba(16, 12, 28, 0.84) 0%, rgba(11, 9, 20, 0.9) 100%),
+    url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+  border: 1px solid rgba(192, 132, 252, 0.36);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
   border-radius: 16px;
   padding: 0.85rem 1rem;
   margin-bottom: 1rem;

@@ -1,4 +1,3 @@
-import { useFetcher } from 'react-router-dom';
 import { readDb, writeDb } from './_db.js';
 
 function setCorsHeaders(res) {
